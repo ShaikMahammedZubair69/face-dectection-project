@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection App</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        #status {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        button {
+            font-size: 1rem;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin: 5px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #getImageBtn { background-color: #007bff; }
+        #captureBtn { background-color: #dc3545; }
+
+        button:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+        }
+        
+        #getImageBtn:hover:not(:disabled) { background-color: #0056b3; }
+        #captureBtn:hover:not(:disabled) { background-color: #c82333; }
+        
+        /* Main image and camera containers */
+        #imageContainer { position: relative; margin-top: 20px; max-width: 90vw; max-height: 80vh; }
+        #cameraContainer { display: none; margin-top: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+        
+        #canvas { position: absolute; top: 0; left: 0; }
+        
+        #uploadedImg, #video {
+            display: block;
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+        }
+        #video { border-radius: 0; } /* Video inside container should not have radius */
+
+        /* Modal for choice */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .modal-content h3 { margin-top: 0; }
+        .modal-content button { background-color: #28a745; }
+        .modal-content button.secondary { background-color: #6c757d; }
+    </style>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js/dist/face-api.min.js"></script>
+    
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <p id="status">Loading models, please wait...</p>
+    
+    <button id="getImageBtn" disabled>Start</button>
+    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+    <div id="choiceModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Choose Image Source</h3>
+            <button id="useCameraBtn">Use Camera</button>
+            <button id="uploadFileBtn">Upload File</button>
+            <button id="closeModalBtn" class="secondary">Cancel</button>
+        </div>
+    </div>
+
+    <div id="cameraContainer">
+        <video id="video" autoplay playsinline></video>
+        <button id="captureBtn">Take Picture</button>
+    </div>
+
+    <div id="imageContainer" style="display: none;">
+        <img id="uploadedImg" src="" alt="Uploaded Image">
+        <canvas id="canvas"></canvas>
+    </div>
+</body>
+</html>
