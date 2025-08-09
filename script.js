@@ -27,7 +27,7 @@ let stream = null;
 async function loadModels() {
     const modelUrl = './models'; // Adjust the path to your models directory
     try {
-        await faceapi.nets.tinyFaceDetector.loadFromUri(modelUrl);
+        await faceapi.nets.ssdMobilenetv1.loadFromUri(modelUrl);
         statusMsg.textContent = 'Models loaded. Ready to start!';
         getImageBtn.disabled = false;
     } catch (error) {
@@ -130,7 +130,7 @@ function processImage(imageSrc) {
         getImageBtn.disabled = true;
 
         try {
-            const detections = await faceapi.detectAllFaces(uploadedImg, new faceapi.TinyFaceDetectorOptions());
+            const detections = await faceapi.detectAllFaces(uploadedImg, new faceapi.SsdMobilenetv1Options());
             
             // Prepare canvas and resize detections
             const displaySize = { width: uploadedImg.width, height: uploadedImg.height };
